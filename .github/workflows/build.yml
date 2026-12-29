@@ -1,0 +1,31 @@
+name: Build Geode Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+
+jobs:
+  build:
+    name: Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Win64
+          bindings: geode-sdk/bindings
+          bindings-ref: main
+          combine: true
+
+  package:
+    name: Empaquetar .geode
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fast-visibility
+          path: ${{ steps.build.outputs.build-output }}
