@@ -1,0 +1,29 @@
+{
+	"geode": "6.2.0",
+	"gd": { "win": "2.2091" },
+	"id": "local.timer-resolution",
+	"name": "Timer Resolution",
+	"version": "v1.0.1",
+	"developer": "Paltadash",
+	"description": "Mod porteado por Zachbtw",
+	"tags": ["utility", "offline", "performance"],
+	"settings": {
+		"enabled": {
+			"name": "Enabled",
+			"description": "Asks Windows for the resolution below while the game is open. Turning it off gives it back.",
+			"type": "bool", "default": true
+		},
+		"resolution": {
+			"name": "Resolution (ms)",
+			"description": "Lower is more precise. Most PCs go down to <cy>0.5</c>. Some sleep more precisely slightly above it: use <cg>Find best</c>.",
+			"type": "float", "default": 0.5, "min": 0.5, "max": 15.6,
+			"control": { "slider": false, "input": true, "arrow-step": 0.01, "big-arrow-step": 0.1 }
+		},
+		"tools": {
+			"name": "Test",
+			"description": "<cy>Measure</c> compares how long a 1 ms sleep really takes with the mod off and on. <cy>Find best</c> tries several values and keeps the best one.",
+			"type": "button",
+			"buttons": { "measure": "Measure", "find": "Find best" }
+		}
+	}
+}
